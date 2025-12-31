@@ -2,6 +2,8 @@
 
 Gates combine multiple condition results using logic operators.
 
+![Gates Palette](images/gates-palette.png)
+
 ---
 
 ## What are Gates?

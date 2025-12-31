@@ -2,6 +2,8 @@
 
 Conditions evaluate data and determine flow branching.
 
+![Conditions Palette](images/conditions-palette.png)
+
 ---
 
 ## Comparison Conditions

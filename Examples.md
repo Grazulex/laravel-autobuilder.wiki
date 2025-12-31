@@ -2,6 +2,8 @@
 
 Real-world automation examples.
 
+![Flow Canvas Example](images/flow-canvas-example.png)
+
 ---
 
 ## Welcome Email Flow

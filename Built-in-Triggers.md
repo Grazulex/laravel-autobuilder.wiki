@@ -2,6 +2,8 @@
 
 Triggers start a flow when specific events occur.
 
+![Triggers Palette](images/triggers-palette.png)
+
 ---
 
 ## Database Triggers

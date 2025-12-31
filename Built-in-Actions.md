@@ -2,6 +2,8 @@
 
 Actions perform operations when executed in a flow.
 
+![Actions Palette](images/actions-palette.png)
+
 ---
 
 ## Communication Actions
