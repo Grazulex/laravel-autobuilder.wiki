@@ -1,0 +1,277 @@
+# Built-in Actions
+
+Actions perform operations when executed in a flow.
+
+---
+
+## Communication Actions
+
+### Send Notification
+
+Sends a Laravel notification.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `notification_class` | Text | Fully qualified notification class |
+| `notifiable_field` | Text | Field containing the notifiable |
+| `channels` | Select (multi) | Channels: mail, database, broadcast, slack |
+| `data` | Textarea | Additional JSON data |
+
+**Example:**
+```
+notification_class: App\Notifications\OrderConfirmation
+notifiable_field: user
+channels: ["mail", "database"]
+```
+
+---
+
+### Send Email
+
+Sends a simple email (without a notification class).
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `to` | Text | Recipient email |
+| `subject` | Text | Email subject |
+| `body` | Textarea | Email body (HTML or plain) |
+| `from` | Text | (Optional) Sender email |
+
+---
+
+### Send Slack Message
+
+Sends a message to Slack.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `webhook_url` | Text | Slack webhook URL |
+| `message` | Textarea | Message text |
+| `channel` | Text | (Optional) Channel override |
+| `username` | Text | (Optional) Bot username |
+
+---
+
+## Database Actions
+
+### Create Model
+
+Creates a new model record.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `model_class` | ModelSelect | Model class to create |
+| `attributes` | KeyValue | Attribute values |
+
+**Output Variable:** `created_model`
+
+---
+
+### Update Model
+
+Updates an existing model.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `model_class` | ModelSelect | Model class |
+| `model_field` | Text | Field containing the model |
+| `attributes` | KeyValue | Attributes to update |
+
+---
+
+### Delete Model
+
+Deletes a model record.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `model_field` | Text | Field containing the model |
+| `force` | Toggle | Force delete (for soft deletes) |
+
+---
+
+## API Actions
+
+### Call Webhook
+
+Makes an HTTP request to an external URL.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `url` | Text | Target URL |
+| `method` | Select | HTTP method (GET, POST, PUT, DELETE) |
+| `headers` | KeyValue | Request headers |
+| `body` | Textarea | Request body (JSON) |
+| `timeout` | Number | Timeout in seconds |
+
+**Output Variable:** `webhook_response`
+
+---
+
+## Event Actions
+
+### Dispatch Event
+
+Dispatches a Laravel event.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `event_class` | Text | Fully qualified event class |
+| `data` | Textarea | Event constructor data (JSON) |
+
+---
+
+### Dispatch Job
+
+Queues a Laravel job.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `job_class` | Text | Fully qualified job class |
+| `data` | Textarea | Job constructor data (JSON) |
+| `queue` | Text | (Optional) Queue name |
+| `delay` | Number | (Optional) Delay in seconds |
+
+---
+
+## Flow Control Actions
+
+### Set Variable
+
+Stores a value for use in later nodes.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `name` | Text | Variable name |
+| `value` | Text | Value (supports templates) |
+
+**Example:**
+```
+name: full_name
+value: {{ user.first_name }} {{ user.last_name }}
+```
+
+---
+
+### Transform Data
+
+Transforms data using expressions.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `input_field` | Text | Source field |
+| `output_name` | Text | Output variable name |
+| `transformation` | Select | Transform type |
+
+**Transformations:** `json_encode`, `json_decode`, `array_keys`, `array_values`, `count`, `sum`, `flatten`
+
+---
+
+### Sub Flow
+
+Executes another flow as a sub-flow.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `flow_id` | Select | Flow to execute |
+| `pass_context` | Toggle | Pass current context |
+| `wait` | Toggle | Wait for completion |
+
+---
+
+### Stop Flow
+
+Stops flow execution immediately.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `reason` | Text | (Optional) Stop reason for logs |
+
+---
+
+### Delay
+
+Pauses execution for a duration.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `seconds` | Number | Seconds to wait |
+
+**Note:** For long delays, consider async flows.
+
+---
+
+### Wait
+
+Waits for an external event or condition.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `event` | Text | Event to wait for |
+| `timeout` | Number | Max wait time (seconds) |
+
+---
+
+### For Each
+
+Loops over an array and executes connected nodes.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `array_field` | Text | Field containing array |
+| `item_name` | Text | Variable name for each item |
+| `index_name` | Text | Variable name for index |
+
+---
+
+## Utility Actions
+
+### Log Message
+
+Logs a message to the flow execution log.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `level` | Select | Log level: debug, info, warning, error |
+| `message` | Textarea | Message (supports templates) |
+
+**Use Case:** Debugging, audit trails.
+
+---
+
+### Cache
+
+Store or retrieve cached values.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `operation` | Select | get, put, forget |
+| `key` | Text | Cache key |
+| `value` | Text | Value (for put) |
+| `ttl` | Number | TTL in seconds (for put) |
+
+---
+
+### Execute Code
+
+Runs custom PHP code (must be enabled in config).
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `code` | Code | PHP code to execute |
+
+**Security:** Disabled by default. Enable with `security.allow_custom_code`.
+
+---
+
+## Action Outputs
+
+Most actions have a single output handle for chaining. The action adds data to the context that downstream nodes can access.
+
+---
+
+## Next Steps
+
+- [Built-in Gates](Built-in-Gates) - Combine conditions
+- [Creating Actions](Creating-Actions) - Build custom actions
+- [Examples](Examples) - Real-world examples

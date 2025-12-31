@@ -1,0 +1,226 @@
+# Built-in Triggers
+
+Triggers start a flow when specific events occur.
+
+---
+
+## Database Triggers
+
+### Model Created
+
+Fires when a new model record is created.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `model` | ModelSelect | The Eloquent model class to watch |
+
+**Payload:**
+```php
+[
+    'model' => [...],      // Model attributes
+    'model_class' => 'App\Models\User',
+    'model_id' => 1,
+]
+```
+
+---
+
+### Model Updated
+
+Fires when an existing model is updated.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `model` | ModelSelect | The Eloquent model class to watch |
+
+**Payload:**
+```php
+[
+    'model' => [...],
+    'model_class' => 'App\Models\User',
+    'model_id' => 1,
+    'original' => [...],   // Original attributes
+    'changes' => [...],    // Changed attributes
+]
+```
+
+---
+
+### Model Deleted
+
+Fires when a model is deleted.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `model` | ModelSelect | The Eloquent model class to watch |
+
+**Payload:**
+```php
+[
+    'model' => [...],
+    'model_class' => 'App\Models\User',
+    'model_id' => 1,
+]
+```
+
+---
+
+## Authentication Triggers
+
+### User Login
+
+Fires when a user logs in.
+
+**Payload:**
+```php
+[
+    'user' => [...],       // User attributes
+    'user_id' => 1,
+    'guard' => 'web',
+]
+```
+
+---
+
+### User Logout
+
+Fires when a user logs out.
+
+**Payload:**
+```php
+[
+    'user' => [...],
+    'user_id' => 1,
+    'guard' => 'web',
+]
+```
+
+---
+
+## Event Triggers
+
+### Event Dispatched
+
+Fires when a specific Laravel event is dispatched.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `event_class` | Text | Fully qualified event class name |
+
+**Payload:**
+```php
+[
+    'event' => [...],      // Event data
+    'event_class' => 'App\Events\OrderPlaced',
+]
+```
+
+---
+
+### Queue Job Failed
+
+Fires when a queued job fails.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `job_class` | Text | (Optional) Filter by job class |
+
+**Payload:**
+```php
+[
+    'job' => 'App\Jobs\ProcessOrder',
+    'exception' => 'Error message...',
+    'connection' => 'redis',
+    'queue' => 'default',
+]
+```
+
+---
+
+## External Triggers
+
+### Webhook Received
+
+Fires when an HTTP request is received at the webhook URL.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `secret` | Text | (Optional) Webhook secret for validation |
+| `methods` | Select | Allowed HTTP methods (GET, POST, etc.) |
+
+**Webhook URL:**
+```
+POST /autobuilder/webhook/{flow-id}
+```
+
+**Payload:**
+```php
+[
+    'method' => 'POST',
+    'headers' => [...],
+    'body' => [...],
+    'query' => [...],
+]
+```
+
+---
+
+## Time Triggers
+
+### Scheduled
+
+Fires on a cron schedule.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `schedule` | Text | Cron expression (e.g., `* * * * *`) |
+| `timezone` | TimezoneSelect | Timezone for the schedule |
+
+**Common Schedules:**
+
+| Expression | Description |
+|------------|-------------|
+| `* * * * *` | Every minute |
+| `0 * * * *` | Every hour |
+| `0 0 * * *` | Daily at midnight |
+| `0 9 * * 1-5` | Weekdays at 9 AM |
+| `0 0 1 * *` | First of every month |
+
+**Payload:**
+```php
+[
+    'scheduled_at' => '2025-01-15T10:00:00Z',
+    'timezone' => 'Europe/Brussels',
+]
+```
+
+---
+
+## Manual Trigger
+
+### Manual Trigger
+
+For testing or manual execution only.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `payload` | Code | JSON payload to use when triggered |
+
+**Usage:** Click the "Test" button in the editor to execute.
+
+---
+
+## Trigger Outputs
+
+All triggers output to a single handle that can connect to:
+- Conditions (for branching logic)
+- Actions (for direct execution)
+- Gates (when combined with other conditions)
+
+---
+
+## Next Steps
+
+- [Built-in Conditions](Built-in-Conditions) - Available condition bricks
+- [Creating Triggers](Creating-Triggers) - Build custom triggers
+- [Examples](Examples) - Real-world examples

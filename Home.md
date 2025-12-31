@@ -13,6 +13,8 @@ Laravel AutoBuilder is a visual automation builder inspired by **Node-RED**, **n
 
 Build workflows that react to events, make decisions, and execute actions - all without writing code.
 
+![Flow Editor](images/flow-editor.png)
+
 ### Key Features
 
 - **Visual Flow Editor** - Intuitive drag-and-drop interface built with Vue Flow
