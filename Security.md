@@ -228,24 +228,41 @@ Use a separate database connection for AutoBuilder if needed:
 
 ## Rate Limiting
 
-### Webhook Rate Limiting
+### Built-in Webhook Rate Limiting
 
-Apply rate limiting to webhook endpoints:
+AutoBuilder includes built-in rate limiting for webhook endpoints. Configure in `config/autobuilder.php`:
 
 ```php
-// routes/web.php
-Route::middleware(['throttle:60,1'])->group(function () {
-    Route::post('autobuilder/webhook/{flow}', ...);
-});
+'rate_limiting' => [
+    'enabled' => env('AUTOBUILDER_RATE_LIMITING', true),
+    'webhooks' => [
+        'max_attempts' => env('AUTOBUILDER_WEBHOOK_RATE_LIMIT', 60), // per minute
+        'decay_minutes' => 1,
+    ],
+],
+```
+
+When enabled, all webhook endpoints are automatically protected. Requests exceeding the limit receive a `429 Too Many Requests` response.
+
+### Environment Variables
+
+```env
+AUTOBUILDER_RATE_LIMITING=true
+AUTOBUILDER_WEBHOOK_RATE_LIMIT=60
 ```
 
 ### Flow Execution Throttling
 
-Use the Throttle condition to prevent abuse:
+Use the Throttle condition for per-key rate limiting within flows:
 
 ```
-[Webhook Received] → [Throttle: 10/minute] → [Action]
+[Webhook Received] → [Throttle: 10/minute per user_id] → [Action]
 ```
+
+This is useful for:
+- Per-user rate limiting
+- Per-resource throttling
+- Preventing spam from specific sources
 
 ---
 

@@ -29,6 +29,7 @@
 - [Events](Events)
 - [Security](Security)
 - [Testing](Testing)
+- [Health Endpoints](Health-Endpoints)
 
 ## Resources
 - [Examples](Examples)

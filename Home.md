@@ -63,6 +63,7 @@ Build workflows that react to events, make decisions, and execute actions - all 
 2. [Creating Actions](Creating-Actions) - Build custom actions
 3. [FlowContext](FlowContext) - Understand the execution context
 4. [Events](Events) - Hook into flow lifecycle events
+5. [Health Endpoints](Health-Endpoints) - Monitor your installation
 
 ---
 

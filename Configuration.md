@@ -24,11 +24,14 @@ Configure how AutoBuilder routes are registered:
 
 ```php
 'routes' => [
-    // URL prefix for all AutoBuilder routes
+    // Enable/disable all AutoBuilder routes
+    'enabled' => true,
+
+    // URL prefix for all routes
     'prefix' => 'autobuilder',
 
-    // Middleware applied to all routes
-    'middleware' => ['web', 'auth'],
+    // Middleware applied to routes
+    'middleware' => ['web', 'autobuilder.auth'],
 ],
 ```
 
@@ -44,26 +47,53 @@ Configure how AutoBuilder routes are registered:
 
 ---
 
-### Custom Bricks
+### Authorization
 
-Register paths to your custom bricks:
+Configure access control:
+
+```php
+'authorization' => [
+    // Authorization gate name (null to disable)
+    'gate' => 'access-autobuilder',
+
+    // User IDs with full access (bypass gate)
+    'super_admins' => [],
+],
+```
+
+#### Super Admin Example
+
+```php
+'super_admins' => [1, 2], // User IDs 1 and 2 have full access
+```
+
+---
+
+### Brick Discovery
+
+Configure custom brick paths:
 
 ```php
 'bricks' => [
+    // Enable auto-discovery
+    'discover' => true,
+
     // Paths to scan for custom bricks
     'paths' => [
-        app_path('AutoBuilder/Bricks'),
+        app_path('AutoBuilder'),
     ],
 
-    // Namespace for auto-discovered bricks
-    'namespace' => 'App\\AutoBuilder\\Bricks',
+    // Namespaces for auto-discovered bricks
+    'namespaces' => [
+        'App\\AutoBuilder',
+    ],
 ],
 ```
 
 #### Organizing Custom Bricks
 
 ```
-app/AutoBuilder/Bricks/
+app/AutoBuilder/
 ├── Triggers/
 │   └── OnPaymentReceived.php
 ├── Conditions/
@@ -74,17 +104,34 @@ app/AutoBuilder/Bricks/
 
 ---
 
-### Database
+### Built-in Bricks
 
-Configure the database connection and table names:
+Control which built-in bricks are available:
 
 ```php
-'database' => [
-    // Database connection to use
-    'connection' => env('AUTOBUILDER_DB_CONNECTION', null),
+'built_in' => [
+    // Enable built-in brick types
+    'triggers' => true,
+    'conditions' => true,
+    'actions' => true,
 
-    // Table name prefix
-    'prefix' => 'autobuilder_',
+    // Disable specific bricks by class name
+    'disabled' => [
+        // 'Grazulex\\AutoBuilder\\BuiltIn\\Actions\\ExecuteCode',
+    ],
+],
+```
+
+---
+
+### Triggers
+
+Configure trigger behavior:
+
+```php
+'triggers' => [
+    // Enable/disable all triggers globally
+    'enabled' => env('AUTOBUILDER_TRIGGERS_ENABLED', true),
 ],
 ```
 
@@ -96,20 +143,26 @@ Configure flow execution behavior:
 
 ```php
 'execution' => [
-    // Default execution mode
-    'default_sync' => false,
+    // Run flows asynchronously via queue
+    'async' => env('AUTOBUILDER_ASYNC', true),
 
     // Queue connection for async flows
-    'queue_connection' => env('AUTOBUILDER_QUEUE', 'default'),
-
-    // Queue name for async flows
-    'queue_name' => 'autobuilder',
+    'queue' => env('AUTOBUILDER_QUEUE', 'default'),
 
     // Maximum execution time in seconds
     'timeout' => 300,
 
-    // Maximum retry attempts for failed jobs
-    'max_retries' => 3,
+    // Maximum total node executions per flow run
+    'max_nodes' => 100,
+
+    // Maximum times a single node can execute (loop detection)
+    'max_node_executions' => 10,
+
+    // Retry attempts for failed jobs
+    'retry_attempts' => 3,
+
+    // Delay between retries in seconds
+    'retry_delay' => 60,
 ],
 ```
 
@@ -121,14 +174,27 @@ Configure execution logging:
 
 ```php
 'logging' => [
-    // Enable detailed execution logging
-    'enabled' => true,
-
-    // Log level: 'debug', 'info', 'warning', 'error'
-    'level' => 'info',
+    // Log channel for flow execution
+    'channel' => env('AUTOBUILDER_LOG_CHANNEL', 'stack'),
 
     // Days to keep execution logs
     'retention_days' => 30,
+],
+```
+
+---
+
+### UI Settings
+
+Configure the visual editor:
+
+```php
+'ui' => [
+    // UI driver: 'inertia', 'livewire', or 'blade'
+    'driver' => 'inertia',
+
+    // Theme: 'light', 'dark', or 'auto'
+    'theme' => 'light',
 ],
 ```
 
@@ -140,61 +206,62 @@ Security-related settings:
 
 ```php
 'security' => [
-    // Enable/disable custom code execution (CustomClosure)
+    // Enable/disable custom code execution (CustomClosure, ExecuteCode)
     'allow_custom_code' => false,
 
-    // Forbidden functions in custom code
-    'forbidden_functions' => [
-        'eval', 'exec', 'system', 'shell_exec', 'passthru',
-        'proc_open', 'popen', 'curl_exec', 'file_get_contents',
-    ],
-
-    // Webhook secret header name
-    'webhook_secret_header' => 'X-Webhook-Secret',
+    // Header name for webhook signature validation
+    'webhook_signature_header' => 'X-Webhook-Secret',
 ],
 ```
 
 ---
 
-### UI
+### Rate Limiting
 
-Configure the visual editor:
+Configure rate limiting for webhooks:
 
 ```php
-'ui' => [
-    // Show debug information in editor
-    'debug' => env('AUTOBUILDER_DEBUG', false),
+'rate_limiting' => [
+    // Enable/disable rate limiting
+    'enabled' => env('AUTOBUILDER_RATE_LIMITING', true),
 
-    // Maximum nodes per flow
-    'max_nodes' => 100,
+    'webhooks' => [
+        // Maximum requests per time window
+        'max_attempts' => env('AUTOBUILDER_WEBHOOK_RATE_LIMIT', 60),
 
-    // Auto-save interval in seconds (0 to disable)
-    'autosave_interval' => 0,
+        // Time window in minutes
+        'decay_minutes' => 1,
+    ],
 ],
 ```
+
+**Note:** When enabled, webhook endpoints are automatically protected with rate limiting.
 
 ---
 
 ## Environment Variables
 
-You can use environment variables for sensitive settings:
+You can use environment variables for configuration:
 
 ```env
-# Database
-AUTOBUILDER_DB_CONNECTION=mysql
+# Triggers
+AUTOBUILDER_TRIGGERS_ENABLED=true
 
-# Queue
+# Execution
+AUTOBUILDER_ASYNC=true
 AUTOBUILDER_QUEUE=redis
 
-# Debug
-AUTOBUILDER_DEBUG=false
+# Logging
+AUTOBUILDER_LOG_CHANNEL=stack
+
+# Rate Limiting
+AUTOBUILDER_RATE_LIMITING=true
+AUTOBUILDER_WEBHOOK_RATE_LIMIT=60
 ```
 
 ---
 
-## Authorization
-
-### Custom Gate
+## Authorization Gate
 
 Define who can access AutoBuilder:
 
@@ -210,26 +277,6 @@ public function boot()
 }
 ```
 
-### Per-Flow Permissions
-
-Implement custom logic in a policy:
-
-```php
-// FlowPolicy.php
-class FlowPolicy
-{
-    public function view(User $user, Flow $flow)
-    {
-        return $user->id === $flow->created_by;
-    }
-
-    public function update(User $user, Flow $flow)
-    {
-        return $user->id === $flow->created_by || $user->isAdmin();
-    }
-}
-```
-
 ---
 
 ## Full Configuration Example
@@ -239,48 +286,68 @@ class FlowPolicy
 
 return [
     'routes' => [
+        'enabled' => true,
         'prefix' => 'autobuilder',
-        'middleware' => ['web', 'auth'],
+        'middleware' => ['web', 'autobuilder.auth'],
+    ],
+
+    'authorization' => [
+        'gate' => 'access-autobuilder',
+        'super_admins' => [],
     ],
 
     'bricks' => [
+        'discover' => true,
         'paths' => [
-            app_path('AutoBuilder/Bricks'),
+            app_path('AutoBuilder'),
         ],
-        'namespace' => 'App\\AutoBuilder\\Bricks',
+        'namespaces' => [
+            'App\\AutoBuilder',
+        ],
     ],
 
-    'database' => [
-        'connection' => null,
-        'prefix' => 'autobuilder_',
+    'built_in' => [
+        'triggers' => true,
+        'conditions' => true,
+        'actions' => true,
+        'disabled' => [],
+    ],
+
+    'triggers' => [
+        'enabled' => env('AUTOBUILDER_TRIGGERS_ENABLED', true),
     ],
 
     'execution' => [
-        'default_sync' => false,
-        'queue_connection' => 'redis',
-        'queue_name' => 'autobuilder',
+        'async' => env('AUTOBUILDER_ASYNC', true),
+        'queue' => env('AUTOBUILDER_QUEUE', 'default'),
         'timeout' => 300,
-        'max_retries' => 3,
+        'max_nodes' => 100,
+        'max_node_executions' => 10,
+        'retry_attempts' => 3,
+        'retry_delay' => 60,
     ],
 
     'logging' => [
-        'enabled' => true,
-        'level' => 'info',
+        'channel' => env('AUTOBUILDER_LOG_CHANNEL', 'stack'),
         'retention_days' => 30,
+    ],
+
+    'ui' => [
+        'driver' => 'inertia',
+        'theme' => 'light',
     ],
 
     'security' => [
         'allow_custom_code' => false,
-        'forbidden_functions' => [
-            'eval', 'exec', 'system', 'shell_exec', 'passthru',
-        ],
-        'webhook_secret_header' => 'X-Webhook-Secret',
+        'webhook_signature_header' => 'X-Webhook-Secret',
     ],
 
-    'ui' => [
-        'debug' => false,
-        'max_nodes' => 100,
-        'autosave_interval' => 0,
+    'rate_limiting' => [
+        'enabled' => env('AUTOBUILDER_RATE_LIMITING', true),
+        'webhooks' => [
+            'max_attempts' => env('AUTOBUILDER_WEBHOOK_RATE_LIMIT', 60),
+            'decay_minutes' => 1,
+        ],
     ],
 ];
 ```
@@ -290,5 +357,5 @@ return [
 ## Next Steps
 
 - [Bricks Overview](Bricks-Overview) - Understand the building blocks
-- [Creating Actions](Creating-Actions) - Build custom actions
 - [Security](Security) - Security best practices
+- [Health Endpoints](Health-Endpoints) - Monitor your installation
