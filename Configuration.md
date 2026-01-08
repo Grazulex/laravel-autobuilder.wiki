@@ -137,6 +137,29 @@ Configure trigger behavior:
 
 ---
 
+### Scheduling
+
+Configure scheduled flow execution:
+
+```php
+'scheduling' => [
+    // Enable/disable scheduled flow execution
+    'enabled' => env('AUTOBUILDER_SCHEDULING_ENABLED', true),
+],
+```
+
+When enabled, AutoBuilder automatically registers a command with Laravel's scheduler that runs every minute to check for due scheduled flows.
+
+**Server Requirement:** Your server must run the Laravel scheduler:
+
+```bash
+* * * * * cd /path-to-your-project && php artisan schedule:run >> /dev/null 2>&1
+```
+
+See [Built-in Triggers - Scheduled](Built-in-Triggers#scheduled) for more details.
+
+---
+
 ### Execution
 
 Configure flow execution behavior:
@@ -247,6 +270,9 @@ You can use environment variables for configuration:
 # Triggers
 AUTOBUILDER_TRIGGERS_ENABLED=true
 
+# Scheduling
+AUTOBUILDER_SCHEDULING_ENABLED=true
+
 # Execution
 AUTOBUILDER_ASYNC=true
 AUTOBUILDER_QUEUE=redis
@@ -315,6 +341,10 @@ return [
 
     'triggers' => [
         'enabled' => env('AUTOBUILDER_TRIGGERS_ENABLED', true),
+    ],
+
+    'scheduling' => [
+        'enabled' => env('AUTOBUILDER_SCHEDULING_ENABLED', true),
     ],
 
     'execution' => [

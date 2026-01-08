@@ -81,6 +81,22 @@ If you have disabled auto-discovery, add the service provider manually to `confi
 
 ---
 
+## Setup Scheduler (For Scheduled Flows)
+
+If you plan to use scheduled flows (with the `OnSchedule` trigger), you need to configure your server to run Laravel's scheduler every minute.
+
+Add this cron entry to your server:
+
+```bash
+* * * * * cd /path-to-your-project && php artisan schedule:run >> /dev/null 2>&1
+```
+
+AutoBuilder automatically registers its `autobuilder:schedule-run` command with Laravel's scheduler.
+
+See [Built-in Triggers - Scheduled](Built-in-Triggers#scheduled) for more details.
+
+---
+
 ## Access the Editor
 
 After installation, access the visual editor at:

@@ -196,6 +196,45 @@ Fires on a cron schedule.
 ]
 ```
 
+#### Server Setup Required
+
+For scheduled flows to work, you must configure your server to run Laravel's scheduler every minute. Add this cron entry to your server:
+
+```bash
+* * * * * cd /path-to-your-project && php artisan schedule:run >> /dev/null 2>&1
+```
+
+AutoBuilder automatically registers its schedule command with Laravel's scheduler. The package runs `autobuilder:schedule-run` every minute to check which flows are due.
+
+#### Manual Testing
+
+You can manually run the schedule command to test your scheduled flows:
+
+```bash
+# Run all due scheduled flows
+php artisan autobuilder:schedule-run
+
+# Dry-run to see which flows would execute
+php artisan autobuilder:schedule-run --dry-run
+```
+
+#### Disabling Scheduling
+
+To disable automatic scheduling (useful in testing environments):
+
+```php
+// config/autobuilder.php
+'scheduling' => [
+    'enabled' => false,
+],
+```
+
+Or via environment variable:
+
+```env
+AUTOBUILDER_SCHEDULING_ENABLED=false
+```
+
 ---
 
 ## Manual Trigger
