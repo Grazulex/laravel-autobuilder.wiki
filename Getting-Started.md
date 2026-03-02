@@ -75,6 +75,21 @@ Once tested, click the **"Draft"** badge to activate the flow.
 
 ---
 
+## Renaming Nodes
+
+Every node can be renamed to give it a more descriptive label:
+
+1. Click on a node to open its **Properties Panel**
+2. Click on the **node name** at the top of the panel
+3. Type a new name
+4. Press **Enter** to save, or **Escape** to cancel
+
+**Example:** Rename "Field Is Empty" to "Phone is provided" for better readability.
+
+This works for all node types (triggers, conditions, actions) and the custom name is displayed on the canvas.
+
+---
+
 ## Using Variables
 
 You can reference data from the trigger or previous actions using template syntax:

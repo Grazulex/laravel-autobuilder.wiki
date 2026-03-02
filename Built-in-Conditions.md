@@ -81,6 +81,13 @@ Checks if a field is empty, null, or missing.
 | Field | Type | Description |
 |-------|------|-------------|
 | `field` | Text | Field path |
+| `invert` | Toggle | Check if field is NOT empty instead |
+
+**Example:**
+```
+field: user.phone
+invert: true  → returns true if phone is NOT empty
+```
 
 ---
 
@@ -119,12 +126,28 @@ Combines multiple field checks with OR logic.
 
 ### Switch Case
 
-Routes to different outputs based on a field value.
+Routes to different outputs based on a field value. Checks the value against multiple cases and stores the matched case name in context.
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `field` | Text | Field to switch on |
-| `cases` | KeyValue | Value → Output mappings |
+| `value` | Text | Value to check (supports variables) |
+| `cases` | KeyValue | Case Name → Match Value pairs |
+| `default_case` | Text | Case name when no match found (empty = return false) |
+| `comparison` | Select | Comparison type: Loose, Strict, Contains, Starts With, Ends With, Regex |
+| `store_as` | Text | Variable name to store the matched case (default: `switch_matched_case`) |
+
+**Example:**
+```
+value: {{ user.role }}
+cases:
+  admin → admin
+  editor → editor
+  viewer → viewer
+default_case: guest
+store_as: matched_role
+```
+
+After evaluation, use `{{ matched_role }}` in downstream nodes to branch further with **Field Equals** conditions.
 
 ---
 

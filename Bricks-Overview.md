@@ -8,12 +8,14 @@ Bricks are the fundamental building blocks of Laravel AutoBuilder. Every node in
 
 A Brick is a self-contained automation component that performs a specific task. Each brick has:
 
-- **Name** - Display name shown in the UI
+- **Name** - Default display name shown in the UI (can be customized per node)
 - **Description** - Help text explaining what it does
 - **Icon** - Visual identifier (Lucide icon)
 - **Category** - Grouping in the palette
 - **Fields** - Configuration options
 - **Type** - Determines behavior (trigger, condition, action, gate)
+
+> **Tip:** You can rename any node instance by clicking its name in the Properties Panel. This helps organize complex flows with descriptive labels like "Check VIP status" instead of "Field Equals".
 
 ---
 

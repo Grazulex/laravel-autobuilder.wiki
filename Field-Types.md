@@ -149,7 +149,7 @@ Code::make('custom_code')
 
 ## KeyValue
 
-Key-value pair editor.
+Key-value pair editor with dynamic add/remove UI.
 
 ```php
 use Grazulex\AutoBuilder\Fields\KeyValue;
@@ -157,15 +157,34 @@ use Grazulex\AutoBuilder\Fields\KeyValue;
 KeyValue::make('headers')
     ->label('HTTP Headers')
     ->description('Request headers')
+    ->keyLabel('Header Name')
+    ->valueLabel('Header Value')
+    ->maxPairs(10)
     ->default([
         'Content-Type' => 'application/json',
     ]);
 ```
 
+| Method | Description |
+|--------|-------------|
+| `keyLabel()` | Label for the key input (default: "Key") |
+| `valueLabel()` | Label for the value input (default: "Value") |
+| `maxPairs()` | Maximum number of key-value pairs allowed |
+
+### UI Features
+
+In the properties panel, KeyValue fields render as:
+- Side-by-side **Key** and **Value** input fields for each pair
+- **"+ Add pair"** button to add new rows
+- **Remove** button (X) on each row to delete a pair
+
+Data is stored as a JSON object (e.g., `{"Content-Type": "application/json"}`).
+
 Useful for:
 - HTTP headers
 - Model attributes
 - Custom data mapping
+- Switch Case conditions
 
 ---
 

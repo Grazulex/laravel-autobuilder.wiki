@@ -27,7 +27,7 @@ The data object that travels through flow execution.
 | `logs` | array | Execution log entries |
 | `paused` | bool | Whether execution is paused |
 | `pausedAt` | ?string | Node ID where paused |
-| `startedAt` | Carbon | Execution start time |
+| `startedAt` | CarbonInterface | Execution start time |
 | `gateInputs` | array | Condition results for gates |
 
 ---
