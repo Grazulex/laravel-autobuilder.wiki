@@ -97,6 +97,19 @@ Bricks are organized into categories in the palette:
 | **Time** | Schedule and time-based triggers |
 | **Utility** | Variables, transforms, logging |
 
+### Condition Sub-Categories
+
+Conditions can be further filtered using pill buttons in the palette:
+
+| Sub-Category | Conditions |
+|--------------|------------|
+| **Comparison** | FieldEquals, FieldContains, FieldGreaterThan, FieldLessThan, FieldIsEmpty, FieldNotEquals, FieldMatchesRegex |
+| **Logic** | AndCondition, OrCondition |
+| **Time** | TimeIsBetween, DayOfWeek |
+| **Authorization** | UserHasRole, UserHasPermission |
+| **Flow Control** | SwitchCase, Throttle, RandomChance |
+| **Advanced** | CustomClosure |
+
 ---
 
 ## How Bricks Connect

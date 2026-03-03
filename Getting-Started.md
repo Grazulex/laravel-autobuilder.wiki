@@ -8,15 +8,21 @@ Create your first automation flow in 5 minutes.
 
 The AutoBuilder interface consists of:
 
-1. **Flow List** (`/autobuilder`) - View, create, and manage flows
+1. **Flow List** (`/autobuilder`) - View, create, search, and manage flows
 2. **Flow Editor** (`/autobuilder/flows/{id}`) - Visual drag-and-drop editor
 
 ### Editor Components
 
-- **Toolbar** - Save, test, validate, export, and toggle flow status
-- **Node Palette** (left) - Available bricks organized by category
+- **Toolbar** - Save, test, validate, export, auto-layout, and toggle flow status
+- **Node Palette** (left) - Available bricks organized by category, with sub-category filters for conditions
 - **Canvas** (center) - Where you build your flow
 - **Properties Panel** (right) - Configure the selected node
+
+---
+
+## Searching Flows
+
+The flow list page includes a **search bar** to quickly find flows by name or description. Just type in the search field and results are filtered instantly.
 
 ---
 
@@ -87,6 +93,28 @@ Every node can be renamed to give it a more descriptive label:
 **Example:** Rename "Field Is Empty" to "Phone is provided" for better readability.
 
 This works for all node types (triggers, conditions, actions) and the custom name is displayed on the canvas.
+
+---
+
+## Auto Layout
+
+When your flow becomes messy or nodes overlap, click **"Auto Layout"** in the toolbar to automatically arrange all nodes in a clean top-to-bottom layout. The canvas will fit to view after rearranging.
+
+---
+
+## Filtering Conditions by Category
+
+The Node Palette shows filter pills above the conditions list to narrow down by sub-category:
+
+- **All** - Show all conditions
+- **Comparison** - Field checks (equals, contains, greater than, etc.)
+- **Logic** - AND/OR conditions
+- **Time** - Time-based checks (day of week, time between)
+- **Authorization** - User roles and permissions
+- **Flow Control** - Switch case, throttle, random chance
+- **Advanced** - Custom closures
+
+The condition count updates dynamically when a filter is active.
 
 ---
 
