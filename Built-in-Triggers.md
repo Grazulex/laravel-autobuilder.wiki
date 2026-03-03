@@ -143,25 +143,39 @@ Fires when a queued job fails.
 
 ### Webhook Received
 
-Fires when an HTTP request is received at the webhook URL.
+Fires when an HTTP request is received at the webhook URL. See [Webhooks](Webhooks) for full documentation.
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `secret` | Text | (Optional) Webhook secret for validation |
-| `methods` | Select | Allowed HTTP methods (GET, POST, etc.) |
+| `path` | Text | Unique webhook path (auto-normalized) |
+| `method` | Select | HTTP method: POST, GET, PUT, PATCH, DELETE, or ANY |
+| `secret` | Text | (Optional) Webhook secret for `X-Webhook-Secret` validation |
 
 **Webhook URL:**
 ```
-POST /autobuilder/webhook/{flow-id}
+{APP_URL}/autobuilder/webhook/{path}
 ```
 
 **Payload:**
 ```php
 [
+    // Namespaced (recommended)
+    'webhook' => [
+        'method' => 'POST',
+        'path' => 'my-hook',
+        'query' => [...],
+        'payload' => [...],
+        'headers' => [...],
+        'ip' => '127.0.0.1',
+        'content_type' => 'application/json',
+        'user_agent' => '...',
+    ],
+    // Backward compatible flat keys
     'method' => 'POST',
-    'headers' => [...],
-    'body' => [...],
+    'path' => 'my-hook',
     'query' => [...],
+    'body' => [...],
+    'headers' => [...],
 ]
 ```
 

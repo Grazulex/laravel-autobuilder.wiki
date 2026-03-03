@@ -110,6 +110,28 @@ Makes an HTTP request to an external URL.
 
 ---
 
+### Webhook Answer
+
+Sends a custom HTTP response to the incoming webhook request. Only works in flows triggered by **Webhook Received**. See [Webhooks](Webhooks) for full documentation.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `status_code` | Number | HTTP status code (default: 200) |
+| `content_type` | Select | JSON, Plain Text, HTML, or XML |
+| `response_body` | Code | Response body (supports `{{ variables }}`) |
+| `response_headers` | KeyValue | Additional response headers |
+
+**Example:**
+```
+status_code: 201
+content_type: application/json
+response_body: {"created": true, "id": "{{ created_model.id }}"}
+```
+
+> Flows with Webhook Answer are automatically set to synchronous execution.
+
+---
+
 ## Event Actions
 
 ### Dispatch Event

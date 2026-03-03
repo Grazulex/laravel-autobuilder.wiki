@@ -196,6 +196,44 @@ if ($context->hasAllGateInputs('gate-1', 3)) {
 
 ---
 
+## Webhook Response
+
+These methods are used by the **Webhook Answer** action to set custom HTTP responses. See [Webhooks](Webhooks).
+
+### setWebhookResponse()
+
+```php
+$context->setWebhookResponse(201, 'application/json', '{"ok":true}', ['X-Custom' => 'value']);
+```
+
+### hasWebhookResponse()
+
+```php
+if ($context->hasWebhookResponse()) {
+    $response = $context->getWebhookResponse();
+    // ['status_code' => 201, 'content_type' => '...', 'body' => '...', 'headers' => [...]]
+}
+```
+
+---
+
+### Webhook Payload Keys
+
+When a flow is triggered by a webhook, these keys are available in the payload:
+
+| Key | Example |
+|-----|---------|
+| `webhook.method` | `{{ webhook.method }}` |
+| `webhook.path` | `{{ webhook.path }}` |
+| `webhook.payload.*` | `{{ webhook.payload.email }}` |
+| `webhook.query.*` | `{{ webhook.query.page }}` |
+| `webhook.ip` | `{{ webhook.ip }}` |
+| `webhook.content_type` | `{{ webhook.content_type }}` |
+| `webhook.user_agent` | `{{ webhook.user_agent }}` |
+| `body.*` | `{{ body.email }}` (backward compat) |
+
+---
+
 ## Serialization
 
 ### toArray()
