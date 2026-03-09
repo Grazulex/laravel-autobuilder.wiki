@@ -197,6 +197,9 @@ Configure execution logging:
 
 ```php
 'logging' => [
+    // Enable/disable all AutoBuilder internal logging
+    'activated' => env('AUTOBUILDER_LOG', true),
+
     // Log channel for flow execution
     'channel' => env('AUTOBUILDER_LOG_CHANNEL', 'stack'),
 
@@ -204,6 +207,8 @@ Configure execution logging:
     'retention_days' => 30,
 ],
 ```
+
+Set `AUTOBUILDER_LOG=false` to completely silence AutoBuilder logs — useful in high-traffic production environments where log noise is a concern.
 
 ---
 
@@ -278,6 +283,7 @@ AUTOBUILDER_ASYNC=true
 AUTOBUILDER_QUEUE=redis
 
 # Logging
+AUTOBUILDER_LOG=true
 AUTOBUILDER_LOG_CHANNEL=stack
 
 # Rate Limiting
@@ -358,6 +364,7 @@ return [
     ],
 
     'logging' => [
+        'activated' => env('AUTOBUILDER_LOG', true),
         'channel' => env('AUTOBUILDER_LOG_CHANNEL', 'stack'),
         'retention_days' => 30,
     ],
