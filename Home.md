@@ -24,6 +24,7 @@ Build workflows that react to events, make decisions, and execute actions - all 
 - **Logic Gates** - AND, OR, AtLeast gates for complex decision making
 - **Flow Validation** - Check for configuration errors before activation
 - **Execution History** - Debug with detailed logs and variable inspection
+- **Flow Tags** - Classify and filter flows with reusable labels
 - **Import/Export** - Share flows between projects as JSON files
 - **Sync/Async Execution** - Choose immediate or queued execution per flow
 

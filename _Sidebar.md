@@ -26,6 +26,7 @@
 - [Field Types](Field-Types)
 
 ## Advanced
+- [Flow Tags](Flow-Tags)
 - [Webhooks](Webhooks)
 - [Events](Events)
 - [Security](Security)
