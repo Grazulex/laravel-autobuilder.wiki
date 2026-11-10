@@ -351,6 +351,65 @@ public function handle(FlowContext $context): FlowContext
 
 ---
 
+## Retries
+
+When `handle()` throws, the flow runner retries the action before failing the flow. Only the action itself is retried; a failure in a downstream node never re-runs it.
+
+| Setting | Source (highest priority first) |
+|---------|---------------------------------|
+| Number of retries | node config `retry_attempts` → `maxRetries()` → `autobuilder.execution.retry_attempts` |
+| Delay between retries (seconds) | node config `retry_delay` → `retryDelay()` → `autobuilder.execution.retry_delay` |
+
+`retry_attempts` is the number of retries after the first failure: with `3`, the action runs at most 4 times. A delay of `0` retries immediately. Every retry adds a `warning` entry to the flow logs. Failed attempts that are retried do not dispatch `BrickFailed`: the event is dispatched for the action only once, after the last attempt fails.
+
+### Per-action settings
+
+Override the methods to give an action class its own policy:
+
+```php
+public function maxRetries(): int
+{
+    return 5;
+}
+
+public function retryDelay(): int
+{
+    return 10; // seconds
+}
+```
+
+Return `false` from `canRetry()` for actions that must never run twice, such as non-idempotent side effects. Node configuration cannot re-enable retries for such actions.
+
+```php
+public function canRetry(): bool
+{
+    return false;
+}
+```
+
+### Per-node settings
+
+Add `retry_attempts` and/or `retry_delay` to a node's `config` to override the action and global values for that node only:
+
+```php
+[
+    'id' => 'notify-api',
+    'type' => 'action',
+    'brick' => CallWebhook::class,
+    'config' => [
+        'url' => 'https://api.example.com/notify',
+        'retry_attempts' => 2,
+        'retry_delay' => 5,
+    ],
+]
+```
+
+Set `retry_attempts` to `0` to disable retries for a node.
+
+> **Note:** The runner waits between retries in the current process. In synchronous runs this blocks the request, so keep delays short or run flows asynchronously. Context changes made by a failed attempt are not rolled back before the next attempt.
+
+---
+
 ## Best Practices
 
 1. **Always return context** - Don't forget `return $context`

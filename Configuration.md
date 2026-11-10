@@ -181,13 +181,17 @@ Configure flow execution behavior:
     // Maximum times a single node can execute (loop detection)
     'max_node_executions' => 10,
 
-    // Retry attempts for failed jobs
+    // Retries for a failing action, after the first attempt (0 disables retries)
     'retry_attempts' => 3,
 
-    // Delay between retries in seconds
+    // Delay between action retries in seconds (0 retries immediately)
     'retry_delay' => 60,
 ],
 ```
+
+When an action throws, the flow runner retries it up to `retry_attempts` times, waiting `retry_delay` seconds between attempts, before failing the flow. These values are the defaults returned by `Action::maxRetries()` and `Action::retryDelay()`. An action class can override them, and a node can override them with `retry_attempts` / `retry_delay` keys in its `config`. Actions whose `canRetry()` returns `false` are never retried. See [Creating Actions](Creating-Actions#retries).
+
+> **Note:** The wait happens in the running process. With synchronous execution (`async` set to `false`), a failing action can block the request for `retry_attempts × retry_delay` seconds. Lower these values or keep `async` enabled. Keep the total below `timeout` for queued runs.
 
 ---
 
