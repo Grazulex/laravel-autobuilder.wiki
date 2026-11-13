@@ -54,6 +54,67 @@ Sends a message to Slack.
 
 ---
 
+### Send Discord Message
+
+Sends a message to a Discord channel through a channel webhook (Channel settings → Integrations → Webhooks).
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `webhook_url` | Text | Discord webhook URL (`https://discord.com/api/webhooks/...`) |
+| `message` | Textarea | Message content (supports templates) |
+| `username` | Text | (Optional) Overrides the webhook name (default: `AutoBuilder`) |
+| `avatar_url` | Text | (Optional) Overrides the webhook avatar |
+| `tts` | Toggle | Send as a text-to-speech message |
+
+**Example:**
+```
+webhook_url: https://discord.com/api/webhooks/123/abc
+message: New order #{{ order.id }} from {{ order.customer_name }}
+```
+
+---
+
+### Send Teams Message
+
+Sends a message to a Microsoft Teams channel through a webhook.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `webhook_url` | Text | Teams webhook URL |
+| `format` | Select | `message_card` (default) or `adaptive_card` |
+| `title` | Text | (Optional) Card title (supports templates) |
+| `message` | Textarea | Message text (supports templates) |
+| `theme_color` | Text | (Optional) Hex accent color, Message Card only (e.g. `0076D7`) |
+
+Use **Message Card** with legacy Office 365 connector incoming webhooks, and **Adaptive Card** with webhooks created through the Teams *Workflows* app ("Post to a channel when a webhook request is received").
+
+---
+
+### Send Telegram Message
+
+Sends a message to a Telegram chat, group or channel through the Bot API (`sendMessage`).
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `bot_token` | Text | Bot token issued by @BotFather |
+| `chat_id` | Text | Chat ID or `@channelusername` (supports templates) |
+| `message` | Textarea | Message text (supports templates) |
+| `parse_mode` | Select | Plain text (default), `MarkdownV2` or `HTML` |
+| `disable_notification` | Toggle | Send silently, without a notification sound |
+
+**Example:**
+```
+chat_id: -1001234567890
+parse_mode: HTML
+message: <b>Payment failed</b> for order {{ order.id }}
+```
+
+> The bot must be a member of the target group or an administrator of the target channel. With `MarkdownV2`, reserved characters in the message must be escaped as required by Telegram.
+
+All three actions log a success message, or an error containing the API response body when the request is rejected.
+
+---
+
 ## Database Actions
 
 ### Create Model

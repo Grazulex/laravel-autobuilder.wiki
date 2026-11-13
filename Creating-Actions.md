@@ -6,7 +6,7 @@ Build custom actions to perform any operation.
 
 ## Action Structure
 
-An action extends the `Action` abstract class:
+An action extends the `Action` abstract class. The example below is a minimal Discord action; a complete version ships as the built-in [Send Discord Message](Built-in-Actions#send-discord-message) action.
 
 ```php
 <?php

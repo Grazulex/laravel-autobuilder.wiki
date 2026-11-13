@@ -55,7 +55,7 @@ Conditions evaluate data and determine flow branching.
 
 Actions perform operations when executed.
 
-- Send notifications (email, Slack, SMS)
+- Send notifications (email, Slack, Discord, Teams, Telegram)
 - CRUD operations on models
 - Call external APIs
 - Log messages
@@ -90,7 +90,7 @@ Bricks are organized into categories in the palette:
 | Category | Description |
 |----------|-------------|
 | **Database** | Model events and operations |
-| **Communication** | Notifications, emails, Slack |
+| **Communication** | Notifications, emails, Slack, Discord, Teams, Telegram |
 | **Comparison** | Field comparisons and checks |
 | **Logic** | Logic gates and flow control |
 | **Authentication** | User roles, permissions |
