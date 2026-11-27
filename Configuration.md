@@ -189,6 +189,8 @@ Configure flow execution behavior:
 ],
 ```
 
+With `async` set to `false`, every flow runs synchronously in the process that fired its trigger, whatever its own Sync setting. See [Sync vs Async](Getting-Started#sync-vs-async).
+
 When an action throws, the flow runner retries it up to `retry_attempts` times, waiting `retry_delay` seconds between attempts, before failing the flow. These values are the defaults returned by `Action::maxRetries()` and `Action::retryDelay()`. An action class can override them, and a node can override them with `retry_attempts` / `retry_delay` keys in its `config`. Actions whose `canRetry()` returns `false` are never retried. See [Creating Actions](Creating-Actions#retries).
 
 > **Note:** The wait happens in the running process. With synchronous execution (`async` set to `false`), a failing action can block the request for `retry_attempts × retry_delay` seconds. Lower these values or keep `async` enabled. Keep the total below `timeout` for queued runs.

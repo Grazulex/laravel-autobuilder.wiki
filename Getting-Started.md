@@ -259,6 +259,10 @@ Choose how flows execute:
 
 Toggle this in the toolbar or during flow creation.
 
+A flow runs synchronously when its **Sync** toggle is on, or when `autobuilder.execution.async` is `false` (which applies to every flow). Otherwise each trigger pushes a `RunFlowJob` onto the `autobuilder.execution.queue` queue, so a queue worker must be running.
+
+> **Note:** A sync flow runs inside the process that fired the trigger. With a model trigger, that is the request (and the database transaction, if any) that saved the model, so a slow flow slows that request down. A failing flow does not break it: the failure is stored on the run and logged.
+
 ---
 
 ## Next Steps
