@@ -132,8 +132,26 @@ Configure trigger behavior:
 'triggers' => [
     // Enable/disable all triggers globally
     'enabled' => env('AUTOBUILDER_TRIGGERS_ENABLED', true),
+
+    // Also register triggers in console processes
+    // (queue workers, artisan commands, scheduler)
+    'console' => env('AUTOBUILDER_TRIGGERS_CONSOLE', true),
 ],
 ```
+
+The triggers of active flows (Model Created/Updated/Deleted, Login, Logout, Event Dispatched, Queue Job Failed and custom triggers) are registered when the application boots, in HTTP requests and in console processes. A model created by a queued job or an import command starts its flows just like one created in a controller.
+
+Set `AUTOBUILDER_TRIGGERS_CONSOLE=false` to register them in HTTP requests only. Webhook, manual and scheduled flows do not depend on this option.
+
+On a fresh install, artisan commands run before the AutoBuilder tables exist (`migrate`...). A missing flows table is ignored silently in console, so no warning is logged on every command.
+
+> **Important:** Long-running processes such as queue workers read the active flows once, when they start. After a flow is activated, deactivated or edited, restart them so they pick up the change:
+>
+> ```bash
+> php artisan queue:restart
+> ```
+>
+> Do the same for Horizon (`php artisan horizon:terminate`) or any other daemon running your application.
 
 ---
 
@@ -280,6 +298,7 @@ You can use environment variables for configuration:
 ```env
 # Triggers
 AUTOBUILDER_TRIGGERS_ENABLED=true
+AUTOBUILDER_TRIGGERS_CONSOLE=true
 
 # Scheduling
 AUTOBUILDER_SCHEDULING_ENABLED=true
@@ -353,6 +372,7 @@ return [
 
     'triggers' => [
         'enabled' => env('AUTOBUILDER_TRIGGERS_ENABLED', true),
+        'console' => env('AUTOBUILDER_TRIGGERS_CONSOLE', true),
     ],
 
     'scheduling' => [

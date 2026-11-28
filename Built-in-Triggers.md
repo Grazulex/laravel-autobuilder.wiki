@@ -6,6 +6,16 @@ Triggers start a flow when specific events occur.
 
 ---
 
+## Where Triggers Listen
+
+The triggers of active flows are registered when the application boots, in HTTP requests and in console processes: queue workers, artisan commands and the scheduler. A `User` created by a queued job or an import command starts its "Model Created" flows too.
+
+- Set `AUTOBUILDER_TRIGGERS_CONSOLE=false` to listen in HTTP requests only. See [Configuration - Triggers](Configuration#triggers).
+- Webhook, manual and scheduled triggers do not rely on registered listeners and work the same either way.
+- Queue workers and other long-running processes read the active flows once, at start. Run `php artisan queue:restart` (or restart your daemons) after a flow is activated, deactivated or edited.
+
+---
+
 ## Database Triggers
 
 ### Model Created

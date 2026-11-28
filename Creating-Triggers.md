@@ -171,9 +171,32 @@ $this->dispatch([
 ]);
 ```
 
+Always go through `dispatch()` from your callbacks: it does nothing once the trigger is unregistered (see [unregister()](#unregister)).
+
 ---
 
 ## Optional Methods
+
+### unregister()
+
+Called when the flow is deactivated, deleted, or edited (an edited active flow is unregistered, then registered again with its new configuration).
+
+Laravel cannot detach a single model or event callback, so the callbacks added by `register()` stay attached until the process ends. The base `unregister()` switches the trigger off instead: from then on, `dispatch()` does nothing, so an old callback no longer runs the flow. This matters in long-lived processes (Octane, queue workers) where an active flow can be edited many times.
+
+Override it only to release extra resources, and call the parent:
+
+```php
+public function unregister(): void
+{
+    parent::unregister();
+
+    // Release anything register() opened
+}
+```
+
+`isUnregistered()` tells whether the trigger was switched off. The trigger manager switches the trigger off even when an override forgets to call `parent::unregister()`.
+
+---
 
 ### category()
 
